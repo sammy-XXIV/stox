@@ -154,21 +154,7 @@ python3 -m http.server 8080 --directory app
 
 ---
 
-## TapeOut Ecosystem Tools Used (Claimed Honestly)
+## TapeOut Ecosystem Tools Used
 
 - **TapeOut TAP-02 Circuit & Processor on X Layer:** Core badge-tier and sticky-revocation state machine taped out live at `0x776D3B3dF2567cA631f3c48b22442B5d608775F0`, Circuit ID **`3`**, invoked via `step()` by `TrackBadgeRegistry` (`0xccceb47ab0be4493e70d67992a974a654fce82ac`).
 - **Not claimed:** FabX, TapeCode, TapeSend, DeWEB (static frontend is hosted on GitHub Pages; a DeWEB chunk packager is included in `scripts/deweb-package.mjs` for optional future upload).
-
----
-
-## Known Limitations & Risks
-
-1. **Multi-wallet survivorship bias:** A trader can run multiple wallets and only promote the best-performing one. Stox proves only what the declared wallet did from `startBlock` onward.
-2. **Historical xStock pricing:** Chainlink equity feeds on X Layer are verified live for spot prices, but public RPCs prune historical state and equity feeds rest outside US market hours. Demo profiles are explicitly labeled `SIMULATED_DEMO` with deterministic reproducible fixtures.
-3. **Unaudited & unsealed TapeOut factory:** Verified live on X Layer that factory `0x1f09DAeFA827f02CBb40967cc91b259763760761` has `isSealed() == false` and TapeOut contracts are test-phase and unaudited. `TrackBadgeRegistry` mitigates upgrades by pinning `beacon.implementation()` and `keccak256(netlist)` and failing closed if either changes.
-4. **Regulatory considerations:** Publishing performance claims may attract financial-promotion scrutiny in some jurisdictions.
-5. **Moat:** The TAP-02 netlist is public; long-term defensibility is creator distribution and follower trust, not secret circuit logic.
-
-## License
-
-MIT
