@@ -76,7 +76,7 @@ Followers cannot tell real xStock trading results from edited screenshots, and h
            Re-runs TAP-02 verification locally AND via live X Layer RPC eth_call
 ```
 
-### Honest Scope: What the Circuit Does (and Does Not) Do
+### Architecture Boundary: Circuit vs. Indexer
 - **The circuit does:** Deterministic threshold evaluation and permanent sticky revocation on small bucketed integers (`13` input bits, `1` state bit, `3` output bits).
 - **The circuit does NOT:** Read blockchain state, parse ERC-20 logs, or do floating-point PnL/drawdown math.
 - **Off-chain indexer:** Computes metrics from public chain data and outputs a canonical `snapshotHash` anyone can reproduce locally.
