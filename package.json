@@ -1,0 +1,20 @@
+{
+  "name": "stox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Verified xStock trading track records on X Layer, enforced by a TapeOut TAP-02 NAND/LATCH circuit.",
+  "scripts": {
+    "build:circuit": "node circuits/src/build.mjs",
+    "test:circuit": "node --test circuits/test/circuit.test.mjs && python3 circuits/test/verify_tap02.py",
+    "index:demo": "node indexer/src/cli.mjs --demo all",
+    "test:indexer": "node --test indexer/test/indexer.test.mjs",
+    "sync:app": "node scripts/sync-app-data.mjs",
+    "build:deweb": "node scripts/deweb-package.mjs",
+    "build": "npm run build:circuit && npm run sync:app && npm run build:deweb",
+    "test": "npm run test:circuit && npm run test:indexer"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

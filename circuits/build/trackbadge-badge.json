@@ -1,0 +1,139 @@
+{
+  "name": "trackbadge-badge",
+  "tapStandard": "TAP-02",
+  "nIn": 13,
+  "nOut": 3,
+  "nState": 1,
+  "gateCount": 87,
+  "nandCount": 86,
+  "latchCount": 1,
+  "netlistByteLength": 606,
+  "netlistSha256": "0x4ce2c648c048839a5950b5a528601781b713826a5387a289b82524b6f0409166",
+  "netlist": "0x010000120000000f00000f0000000e00000e0000001000001100000012000012000000050000050000000400000400000003000003000000020000020000001400001500000018000018000000190000160000001a00001a00000016000016000000170000170000001c00001d0000001900001e0000001f00001f00000016000017000000210000210000001500001500000022000022000000230000240000001400002500000026000026000000080000080000000700000700000028000029000000090000090000002a00002a0000002b00002c000000060000060000002900002e0000000800002f00000030000030000000310000310000002b0000320000002800002900000009000034000000350000350000000b00000a000000370000370000000c00000c000000380000380000003900003a0000000d00000d0000003b00003b0000003c00003d0000000c00000b0000003f00003f000000400000400000003c0000410000000b00000b0000000a00000a0000004300004400000045000045000000390000460000000d000047000000480000480000002d0000270000004a00004a0000003e00004b0000004c00004c000000330000200000004e00004e0000004200004f000000500000500000003600001b0000005200005200000049000053000000540000540000001300005100000056000056000000510000510000004d00005800000059000059000000550000550000005a00005a0000005b00005c0000001300005d0000005e00005e0000005f00005f0000005700005700000012000012000000600000600000006100006100000062000062",
+  "thresholds": {
+    "bronze": {
+      "minDaysBucket": 3,
+      "minTradesBucket": 2,
+      "maxDrawdownBucket": 4,
+      "label": "30+ days · 20+ trades · <25% DD"
+    },
+    "silver": {
+      "minDaysBucket": 6,
+      "minTradesBucket": 5,
+      "maxDrawdownBucket": 2,
+      "label": "60+ days · 50+ trades · <15% DD"
+    },
+    "gold": {
+      "minDaysBucket": 9,
+      "minTradesBucket": 10,
+      "maxDrawdownBucket": 1,
+      "label": "90+ days · 100+ trades · <10% DD"
+    },
+    "hardBreachDrawdownPct": 35
+  },
+  "estimatedStepGas": 251550,
+  "sampleTrace": [
+    {
+      "beat": 1,
+      "label": "Day 12: Warming up",
+      "prevState": "0x00",
+      "inputsHex": "0x1101",
+      "inputs": {
+        "drawdown": 1,
+        "trades": 1,
+        "days": 1,
+        "breach": 0
+      },
+      "newState": "0x00",
+      "outputsHex": "0x00",
+      "tier": 0,
+      "tierName": "None",
+      "revoked": 0
+    },
+    {
+      "beat": 2,
+      "label": "Day 34: Bronze earned",
+      "prevState": "0x00",
+      "inputsHex": "0x3303",
+      "inputs": {
+        "drawdown": 3,
+        "trades": 3,
+        "days": 3,
+        "breach": 0
+      },
+      "newState": "0x00",
+      "outputsHex": "0x01",
+      "tier": 1,
+      "tierName": "Bronze",
+      "revoked": 0
+    },
+    {
+      "beat": 3,
+      "label": "Day 65: Silver earned",
+      "prevState": "0x00",
+      "inputsHex": "0x6206",
+      "inputs": {
+        "drawdown": 2,
+        "trades": 6,
+        "days": 6,
+        "breach": 0
+      },
+      "newState": "0x00",
+      "outputsHex": "0x02",
+      "tier": 2,
+      "tierName": "Silver",
+      "revoked": 0
+    },
+    {
+      "beat": 4,
+      "label": "Day 96: Gold earned",
+      "prevState": "0x00",
+      "inputsHex": "0xb109",
+      "inputs": {
+        "drawdown": 1,
+        "trades": 11,
+        "days": 9,
+        "breach": 0
+      },
+      "newState": "0x00",
+      "outputsHex": "0x03",
+      "tier": 3,
+      "tierName": "Gold",
+      "revoked": 0
+    },
+    {
+      "beat": 5,
+      "label": "Day 102: Drawdown breach!",
+      "prevState": "0x00",
+      "inputsHex": "0xc71a",
+      "inputs": {
+        "drawdown": 7,
+        "trades": 12,
+        "days": 10,
+        "breach": 1
+      },
+      "newState": "0x01",
+      "outputsHex": "0x04",
+      "tier": 0,
+      "tierName": "Revoked",
+      "revoked": 1
+    },
+    {
+      "beat": 6,
+      "label": "Day 140: Recovery attempt (stays revoked)",
+      "prevState": "0x01",
+      "inputsHex": "0xf00e",
+      "inputs": {
+        "drawdown": 0,
+        "trades": 15,
+        "days": 14,
+        "breach": 0
+      },
+      "newState": "0x01",
+      "outputsHex": "0x04",
+      "tier": 0,
+      "tierName": "Revoked",
+      "revoked": 1
+    }
+  ]
+}
