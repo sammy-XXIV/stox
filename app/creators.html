@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creators — Stox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <div class="rail">
+    <!-- Floating Pill Navbar -->
+    <div class="nav-wrap">
+      <header class="nav-pill">
+        <a href="./index.html" class="brand" aria-label="Stox home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="#232836"/>
+            <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19.5" cy="19" r="2" fill="#E2D8C7"/>
+          </svg>
+          <span>Stox</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html#how-it-works" class="nav-link">How it works</a>
+          <a href="./circuit.html" class="nav-link">The circuit</a>
+          <a href="./creators.html" class="nav-link" style="color: var(--ink);">Creators</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="./register.html" class="btn-primary">Get started</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html">Overview</a>
+      <a href="./creators.html" class="active">Creators</a>
+      <a href="./circuit.html">The circuit</a>
+      <a href="./register.html">Declare wallet</a>
+    </nav>
+
+    <section class="sub-hero">
+      <a href="./index.html" class="back-link">← Back to overview</a>
+      <h1 class="sub-title">Verified creators.</h1>
+      <p class="sub-copy">
+        Every profile links to one declared X Layer wallet and a reproducible TAP-02 circuit state. Filter by badge tier or search by wallet.
+      </p>
+    </section>
+
+    <section class="band" style="padding-top: 40px;">
+      <div class="dir-toolbar">
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter by badge tier">
+          <button type="button" class="filter-tab active" data-tier="All">All</button>
+          <button type="button" class="filter-tab" data-tier="Gold">Gold</button>
+          <button type="button" class="filter-tab" data-tier="Silver">Silver</button>
+          <button type="button" class="filter-tab" data-tier="Bronze">Bronze</button>
+          <button type="button" class="filter-tab" data-tier="Revoked">Revoked</button>
+        </div>
+
+        <input
+          type="search"
+          id="creator-search"
+          class="input search-box"
+          placeholder="Search name, @handle, or 0x…"
+          aria-label="Search creators"
+        />
+      </div>
+
+      <div class="creator-grid" id="creator-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a href="./index.html" class="brand">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="#E2D8C7"/>
+              <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#232836" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="19.5" cy="19" r="2" fill="#3A404E"/>
+            </svg>
+            <span>Stox</span>
+          </a>
+          <p class="footer-brand-desc">Verified xStock trading track records on X Layer, enforced by TapeOut NAND/LATCH circuits.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <div class="footer-col-title">Pages</div>
+            <nav class="footer-col-links" aria-label="Footer pages">
+              <a href="./index.html">Overview</a>
+              <a href="./creators.html">Creators</a>
+              <a href="./circuit.html">The circuit</a>
+              <a href="./register.html">Declare wallet</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-title">Protocol</div>
+            <div class="footer-col-links">
+              <span>X Layer (196)</span>
+              <span>TapeOut TAP-02</span>
+              <span>87 gates · 1 latch</span>
+              <span>MIT License</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Stox</span>
+        <span class="footer-pill">X Layer · TAP-02</span>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">STOX</div>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./reveal.js"></script>
+  <script src="./creators.js"></script>
+</body>
+</html>

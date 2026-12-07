@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stox — Verified xStock Track Records on X Layer</title>
+  <meta name="description" content="Verified tokenized stock (xStocks) track records on X Layer, enforced by a TapeOut NAND/LATCH circuit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <div class="rail">
+    <!-- Floating Pill Navbar -->
+    <div class="nav-wrap">
+      <header class="nav-pill">
+        <a href="#top" class="brand" aria-label="Stox home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="#232836"/>
+            <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19.5" cy="19" r="2" fill="#E2D8C7"/>
+          </svg>
+          <span>Stox</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#how-it-works" class="nav-link">How it works</a>
+          <a href="./circuit.html" class="nav-link">The circuit</a>
+          <a href="./creators.html" class="nav-link">Creators</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="./creators.html" class="nav-text-btn">Verify</a>
+          <a href="./register.html" class="btn-primary">Get started</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="active">Overview</a>
+      <a href="./creators.html">Creators</a>
+      <a href="./circuit.html">The circuit</a>
+      <a href="./register.html">Declare wallet</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <h1 class="hero-title">Verified trading<br/>track records<br/>made provable.</h1>
+        <p class="hero-copy">
+          Link one X Layer wallet before trading xStocks. A TapeOut circuit
+          computes your badge tier from public chain data—and revokes it
+          automatically if a rule breaks.
+        </p>
+        <div class="hero-cta">
+          <a href="./register.html" class="btn-primary">Declare a wallet</a>
+          <a href="#how-it-works" class="btn-secondary">How it works</a>
+        </div>
+      </div>
+
+      <!-- Architectural Dashed Square Grid (Access Grid visual centerpiece) -->
+      <div class="grid-canvas" id="hero-grid" aria-hidden="true"></div>
+    </section>
+
+    <!-- Bottom Ecosystem Divider Strip -->
+    <section class="eco-bar" aria-label="Ecosystem rails">
+      <div class="eco-item">
+        <p class="eco-lead"><strong>Open X Layer &amp; TapeOut</strong><br/>rails verified on chain.</p>
+      </div>
+      <div class="eco-item">
+        <span class="wordmark-mono">X LAYER</span>
+      </div>
+      <div class="eco-item">
+        <span class="wordmark">TapeOut</span>
+      </div>
+      <div class="eco-item">
+        <span class="wordmark">xStocks</span>
+      </div>
+      <div class="eco-item">
+        <span class="wordmark-mono">CHAINLINK</span>
+      </div>
+    </section>
+
+    <!-- Band 1: How It Works -->
+    <section class="band" id="how-it-works">
+      <div class="band-header">
+        <p class="eyebrow">How it works</p>
+        <h2 class="band-title">From declared wallet to verifiable badge in three steps.</h2>
+        <p class="band-sub">
+          Off-chain indexing handles the heavy math transparently. On-chain logic gates enforce the rules and sticky state.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-index">01</div>
+          <h3>Declare one wallet</h3>
+          <p>
+            A trading creator commits an X Layer address and start block before trading begins.
+            Results after that block cannot be edited or hidden.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-index">02</div>
+          <h3>Index xStock activity</h3>
+          <p>
+            An open-source script reads public ERC-20 Transfer logs, computes max drawdown,
+            trade count, and active days, and hashes the snapshot so anyone can reproduce it.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-index">03</div>
+          <h3>Enforce with a TapeOut circuit</h3>
+          <p>
+            Bucketed metrics step an 87-gate TAP-02 NAND/LATCH circuit.
+            Anyone can re-run the circuit from a shareable profile page to confirm the badge.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Sticky Latch Focus -->
+    <section class="band" id="latch">
+      <div class="band-header">
+        <p class="eyebrow">TapeOut TAP-02 Circuit</p>
+        <h2 class="band-title">Earned by thresholds. Revoked permanently by a latch.</h2>
+        <p class="band-sub">
+          A 1-bit hardware-style latch holds the breach state across every beat. Once tripped, no future snapshot can restore the badge.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="cred-card dark">
+          <div class="cred-top">
+            <span class="cred-label">Gold Credential</span>
+            <span class="status-dot">Active</span>
+          </div>
+          <div>
+            <h3 class="cred-title">Discipline verified</h3>
+            <p class="cred-desc">
+              90+ active days, 100+ xStock trades, and max drawdown under 10%.
+              Every beat evaluates cleanly with the revocation latch at zero.
+            </p>
+          </div>
+          <div class="cred-meta">
+            <span>LATCH 0x00</span>
+            <span>TIER 11 (GOLD)</span>
+          </div>
+        </article>
+
+        <article class="cred-card">
+          <div class="cred-top">
+            <span class="cred-label">Revoked Credential</span>
+            <span class="status-dot revoked">Revoked</span>
+          </div>
+          <div>
+            <h3 class="cred-title">Rule broken, badge gone</h3>
+            <p class="cred-desc">
+              When a drawdown breach fires, the sticky latch flips to one immediately.
+              Even if later trades recover, the circuit outputs Revoked forever.
+            </p>
+          </div>
+          <div class="cred-meta">
+            <span>LATCH 0x01</span>
+            <span>TIER 00 (REVOKED)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final Calm CTA -->
+    <section class="cta-band" id="start">
+      <div>
+        <h2>Ready to declare your X Layer wallet?</h2>
+        <p>87 gates · 1 LATCH · 16,384 / 16,384 states exhaustively verified.</p>
+      </div>
+      <div class="hero-cta">
+        <a href="#how-it-works" class="btn-secondary">How it works</a>
+        <a href="./register.html" class="btn-primary">Get started</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a href="./index.html" class="brand">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="#E2D8C7"/>
+              <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#232836" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="19.5" cy="19" r="2" fill="#3A404E"/>
+            </svg>
+            <span>Stox</span>
+          </a>
+          <p class="footer-brand-desc">Verified xStock trading track records on X Layer, enforced by TapeOut NAND/LATCH circuits.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <div class="footer-col-title">Pages</div>
+            <nav class="footer-col-links" aria-label="Footer pages">
+              <a href="./index.html">Overview</a>
+              <a href="./creators.html">Creators</a>
+              <a href="./circuit.html">The circuit</a>
+              <a href="./register.html">Declare wallet</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-title">Protocol</div>
+            <div class="footer-col-links">
+              <span>X Layer (196)</span>
+              <span>TapeOut TAP-02</span>
+              <span>87 gates · 1 latch</span>
+              <span>MIT License</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Stox</span>
+        <span class="footer-pill">X Layer · TAP-02</span>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">STOX</div>
+    </footer>
+  </div>
+
+  <script src="./reveal.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

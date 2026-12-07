@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Circuit — Stox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <div class="rail">
+    <!-- Floating Pill Navbar -->
+    <div class="nav-wrap">
+      <header class="nav-pill">
+        <a href="./index.html" class="brand" aria-label="Stox home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="#232836"/>
+            <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19.5" cy="19" r="2" fill="#E2D8C7"/>
+          </svg>
+          <span>Stox</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html#how-it-works" class="nav-link">How it works</a>
+          <a href="./circuit.html" class="nav-link" style="color: var(--ink);">The circuit</a>
+          <a href="./creators.html" class="nav-link">Creators</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="./register.html" class="btn-primary">Get started</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html">Overview</a>
+      <a href="./creators.html">Creators</a>
+      <a href="./circuit.html" class="active">The circuit</a>
+      <a href="./register.html">Declare wallet</a>
+    </nav>
+
+    <section class="sub-hero">
+      <a href="./index.html" class="back-link">← Back to overview</a>
+      <h1 class="sub-title">Interactive TAP-02 circuit.</h1>
+      <p class="sub-copy">
+        Step the compiled 87-gate NAND/LATCH circuit live. Toggle bucketed metrics or fire a breach to see the sticky latch lock permanently.
+      </p>
+    </section>
+
+    <section class="band" style="padding-top: 40px;">
+      <div class="profile-grid">
+        <!-- Left: Controls -->
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Circuit inputs (13 bits)</h2>
+              <span class="panel-meta" id="pg-in-hex">0x09a1</span>
+            </div>
+
+            <div class="field">
+              <label for="pg-dd">
+                <span>Max drawdown bucket</span>
+                <span class="field-hint" id="pg-dd-val">Bucket 1 (5–10%)</span>
+              </label>
+              <input id="pg-dd" class="range-input" type="range" min="0" max="15" value="1" />
+            </div>
+
+            <div class="field">
+              <label for="pg-tr">
+                <span>Trade-count bucket</span>
+                <span class="field-hint" id="pg-tr-val">Bucket 10 (100+ trades)</span>
+              </label>
+              <input id="pg-tr" class="range-input" type="range" min="0" max="15" value="10" />
+            </div>
+
+            <div class="field">
+              <label for="pg-dy">
+                <span>Active-days bucket</span>
+                <span class="field-hint" id="pg-dy-val">Bucket 9 (90+ days)</span>
+              </label>
+              <input id="pg-dy" class="range-input" type="range" min="0" max="15" value="9" />
+            </div>
+
+            <div class="breach-row">
+              <div>
+                <strong>Breach flag (bit 12)</strong>
+                <span>Trips the 1-bit sticky latch forever</span>
+              </div>
+              <button type="button" id="pg-breach-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 12.5px;">
+                Off (0)
+              </button>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="pg-step-btn" class="btn-primary">Step beat</button>
+              <button type="button" id="pg-trip-btn" class="btn-danger">Fire breach</button>
+              <button type="button" id="pg-reset-btn" class="btn-secondary">Reset latch</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Committed beat log</h2>
+              <span class="panel-meta" id="pg-log-count">0 beats</span>
+            </div>
+            <div class="beat-list" id="pg-log-list">
+              <div style="font-size: 13.5px; color: var(--muted);">
+                Tap <strong>Step beat</strong> or <strong>Fire breach</strong> above to record state transitions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Pass + Public Thresholds + Netlist -->
+        <div class="stack">
+          <article class="cred-card dark" id="pg-pass">
+            <div class="cred-top">
+              <span class="cred-label">Live Circuit Output</span>
+              <span class="status-dot" id="pg-pass-dot">Active</span>
+            </div>
+            <div>
+              <h2 class="cred-title" id="pg-pass-title">Gold credential</h2>
+              <p class="cred-desc" id="pg-pass-desc">
+                Previewing the next beat against the compiled 606-byte TAP-02 netlist.
+              </p>
+            </div>
+            <div class="cred-meta">
+              <span id="pg-pass-latch">Latch 0x00 → 0x00</span>
+              <span id="pg-pass-out">Out 0x03 · 87 gates</span>
+            </div>
+          </article>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Public tier thresholds</h2>
+              <span class="panel-meta">16,384 states verified</span>
+            </div>
+            <div class="beat-list">
+              <div class="beat-row">
+                <div class="beat-main">
+                  <div class="beat-title">Gold</div>
+                  <div class="beat-sub">90+ days · 100+ trades · under 10% drawdown</div>
+                </div>
+                <span class="tier-pill tier-gold">Gold</span>
+              </div>
+              <div class="beat-row">
+                <div class="beat-main">
+                  <div class="beat-title">Silver</div>
+                  <div class="beat-sub">60+ days · 50+ trades · under 15% drawdown</div>
+                </div>
+                <span class="tier-pill tier-silver">Silver</span>
+              </div>
+              <div class="beat-row">
+                <div class="beat-main">
+                  <div class="beat-title">Bronze</div>
+                  <div class="beat-sub">30+ days · 20+ trades · under 25% drawdown</div>
+                </div>
+                <span class="tier-pill tier-bronze">Bronze</span>
+              </div>
+              <div class="beat-row">
+                <div class="beat-main">
+                  <div class="beat-title">Revoked</div>
+                  <div class="beat-sub">Breach flag = 1 or latch already tripped (sticky forever)</div>
+                </div>
+                <span class="tier-pill tier-revoked">Revoked</span>
+              </div>
+            </div>
+
+            <details class="rpc-details">
+              <summary>Inspect 606-byte TAP-02 netlist</summary>
+              <div class="result-box" style="margin-top: 12px;">
+                <div class="result-label">
+                  <span>trackbadge-badge.json</span>
+                  <button type="button" class="copy-mini" id="copy-nl-btn">Copy hex</button>
+                </div>
+                <div id="pg-nl-hex"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <a href="./index.html" class="brand">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="#E2D8C7"/>
+              <path d="M18.5 9.5H11.5C10.1 9.5 9 10.6 9 12s1.1 2.5 2.5 2.5h5c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H9.5" stroke="#232836" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="19.5" cy="19" r="2" fill="#3A404E"/>
+            </svg>
+            <span>Stox</span>
+          </a>
+          <p class="footer-brand-desc">Verified xStock trading track records on X Layer, enforced by TapeOut NAND/LATCH circuits.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <div class="footer-col-title">Pages</div>
+            <nav class="footer-col-links" aria-label="Footer pages">
+              <a href="./index.html">Overview</a>
+              <a href="./creators.html">Creators</a>
+              <a href="./circuit.html">The circuit</a>
+              <a href="./register.html">Declare wallet</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-title">Protocol</div>
+            <div class="footer-col-links">
+              <span>X Layer (196)</span>
+              <span>TapeOut TAP-02</span>
+              <span>87 gates · 1 latch</span>
+              <span>MIT License</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Stox</span>
+        <span class="footer-pill">X Layer · TAP-02</span>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">STOX</div>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./reveal.js"></script>
+  <script src="./circuit.js"></script>
+</body>
+</html>
