@@ -156,5 +156,6 @@ python3 -m http.server 8080 --directory app
 
 ## TapeOut Ecosystem Tools Used
 
-- **TapeOut TAP-02 Circuit & Processor on X Layer:** Core badge-tier and sticky-revocation state machine taped out live at `0x776D3B3dF2567cA631f3c48b22442B5d608775F0`, Circuit ID **`3`**, invoked via `step()` by `TrackBadgeRegistry` (`0xccceb47ab0be4493e70d67992a974a654fce82ac`).
-- **Not claimed:** FabX, TapeCode, TapeSend, DeWEB (static frontend is hosted on GitHub Pages; a DeWEB chunk packager is included in `scripts/deweb-package.mjs` for optional future upload).
+- **TapeOut TAP-02 Circuit & Processor (X Layer):** Core badge-tier and sticky-revocation state machine compiled to an 87-gate NAND/LATCH netlist and taped out live on processor `0x776D3B3dF2567cA631f3c48b22442B5d608775F0` (**Circuit ID `3`**).
+- **On-Chain `step()` Integration:** `TrackBadgeRegistry` (`0xccceb47ab0be4493e70d67992a974a654fce82ac`) calls `processor.step(3, state, inputs)` on X Layer mainnet and pins both the TapeOut circuit beacon implementation and the netlist hash.
+- **Browser TAP-02 Verifier & Live RPC Check:** Every creator profile page re-runs the exact 606-byte netlist locally and supports one-click live `eth_call step()` verification against X Layer RPC.
