@@ -1,0 +1,12 @@
+{
+  "chainId": 196,
+  "block": 77887671,
+  "processor": "0x776D3B3dF2567cA631f3c48b22442B5d608775F0",
+  "beacon": "0xf70d1ed4f62CF3780157B0b421b7E2F45bD0991C",
+  "circuitId": 3,
+  "netlistHash": "0xa16d3d1a8a2ca77e3f8d8d45e1033c4af46786502e6ef5950e53c5a3802a7a1a",
+  "registry": "0xccceb47ab0be4493e70d67992a974a654fce82ac",
+  "tapeoutTx": "0xa4f86b3f40a5d4a72ceda812b138f21a3ac0e02879d558b7c26bbad4e7fb1413",
+  "registryTx": "0xcc7e0bd027290eb45764f2618bb2ce39b19de6d219ef89ca21ff3f2565528360",
+  "deployer": "0x6B69EC747C3464aD2b72fAE82f962a1B43F7eA7a"
+}
